@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "krill"
-version = "0.1.0"
+version = "0.1.1"
 description = "Kit for Reproducible, Interoperable & Lightweight Layouts: esqueleto de pipeline Python que gera arquivos estáticos e publica no GitHub Pages com segurança"
 requires-python = ">=3.11"
 license = "AGPL-3.0-or-later"

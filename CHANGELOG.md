@@ -9,6 +9,11 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [0.1.1] - 2026-12-18
+
+### CHORE
+- chore(release): primeira versão arquivada no Zenodo, para o projeto ter DOI. O código é o mesmo da v0.1.0
+
 ## [0.1.0] - 2026-12-18
 
 Primeira versão. É a base do BELUGA (desde a v1.2.1) e do ORCA (desde a v3.1.1).
