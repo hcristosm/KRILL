@@ -10,6 +10,7 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 ## [Não publicado]
 
 ### CHORE
+- docs: os dois deploys que apagaram o site foram do ORCA; o texto citava também o BELUGA
 - docs: DOI permanente do Zenodo (10.5281/zenodo.25399716) no `CITATION.cff` e nos READMEs
 
 ## [0.1.1] - 2026-12-18

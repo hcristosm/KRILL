@@ -46,7 +46,7 @@ The code, comments and docs are in Portuguese, like the projects it serves.
 
 ## The rule that never breaks
 
-ORCA and BELUGA both had deploys that **wiped the site while finishing as
+ORCA has had two deploys that **wiped the site while finishing as
 `success`**. Every refusal of the guard writes `publicar=false` to
 `$GITHUB_OUTPUT` **before** exiting 1, every refusal exits 1, and an unreadable
 count is `None`, never `0`. All three are tested.

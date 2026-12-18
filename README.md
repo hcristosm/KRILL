@@ -49,7 +49,7 @@ Sem servidor e sem custo: GitHub Actions, GitHub Pages e branches com histórico
 
 ## A regra que não se quebra
 
-ORCA e BELUGA já tiveram deploy que **apagou o site fechando como `success`**.
+O ORCA já teve dois deploys que **apagaram o site fechando como `success`**.
 Por isso o KRILL é construído em volta de uma guarda:
 
 ```

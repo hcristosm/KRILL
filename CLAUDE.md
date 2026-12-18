@@ -25,7 +25,7 @@ scripts/             conferir_publicacao.py (a guarda), mesclar_publicado.py, no
 
 ## Publicação: a regra que não se quebra
 
-ORCA e BELUGA já tiveram deploy que apagou o site **fechando como `success`**.
+O ORCA já teve dois deploys que apagaram o site **fechando como `success`**.
 
 1. Nunca julgue um run pelo status: meça nos logs (contagens, teste de fumaça).
 2. `conferir_publicacao.py` grava `publicar=false` **antes** de sair com 1, e

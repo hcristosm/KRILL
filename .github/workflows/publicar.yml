@@ -5,7 +5,7 @@ name: Gerar e publicar
 #
 #   baixar o publicado -> gerar -> mesclar -> guarda -> publicar -> conferir no ar
 #
-# Nunca julgue um run pelo status: ORCA e BELUGA já tiveram deploy que apagou o
+# Nunca julgue um run pelo status: o ORCA já teve dois deploys que apagaram o
 # site fechando como `success`. Quem decide se publica é a guarda, pelo output
 # `publicar`, e não o status dos passos anteriores.
 on:
