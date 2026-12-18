@@ -1,6 +1,7 @@
 # Migração do BELUGA e do ORCA para o KRILL
 
-Roteiro para um agente futuro. **Não executado.** Cada passo é um commit
+**Executado em 18/12/2026** (BELUGA v1.2.1, ORCA v3.1.1). Fica como registro e
+como modelo para migrar outro projeto. Cada passo é um commit
 pequeno, com a suíte completa verde (`ruff`, `mypy`, `bandit`, `pytest`) antes
 do próximo. Faça o BELUGA primeiro: o ORCA consome o BELUGA, e migrar o
 produtor antes deixa o consumidor como testemunha de que nada mudou.

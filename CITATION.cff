@@ -12,7 +12,7 @@ authors:
     orcid: "https://orcid.org/0009-0000-5877-5763"
     alias: hcristosm
 version: 0.1.0
-date-released: "2026-12-17"
+date-released: "2026-12-18"
 # doi: 10.5281/zenodo.XXXXXXX   # preencha depois do primeiro depósito no Zenodo
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/hcristosm/KRILL"

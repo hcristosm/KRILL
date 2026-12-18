@@ -9,6 +9,10 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [0.1.0] - 2026-12-18
+
+Primeira versão. É a base do BELUGA (desde a v1.2.1) e do ORCA (desde a v3.1.1).
+
 ### FEATURES
 - feat(http): cliente HTTP com retry e backoff, timeout, intervalo por host, robots.txt, User-Agent identificável e `validar_corpo` para erro disfarçado de HTTP 200. Vem do `Cliente` do BELUGA
 - feat(http): `LimiteTaxa`, com janelas por minuto e hora, espaçamento e teto de concorrência. Vem do `RateLimiter` do ORCA
