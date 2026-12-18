@@ -16,7 +16,12 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - feat(publicacao): manifest com `sha256`, `bytes` e `contagem` por chave e `gerado_em`, gravado por último e de forma atômica
 - feat(publicacao): mescla com o publicado, com escopo, padrões de arquivo e piso de cobertura como parâmetros. Vem do ORCA
 
+### FIXES
+- fix(publicacao): `gravar_atomico` grava com a permissão de um arquivo comum (0666 menos o umask); o `mkstemp` deixava 0600
+- fix(http): o robots.txt é tentado `min(max_tentativas, 2)` vezes, com espera exponencial e aviso no log a cada falha, como no cliente original do BELUGA
+
 ### CHORE
 - ci: actions `preparar-python` e `baixar-branch`, `ci.yml`, `release.yml` com notas do CHANGELOG, `publicar.yml` modelo e dependabot mensal agrupado
 - docs: READMEs bilíngues, modelos com placeholders, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/funcionamento.md` e `docs/como-usar-o-krill.md`
 - docs: `docs/migracao.md`, roteiro para reescrever o BELUGA e o ORCA sobre o KRILL sem mudar nada para quem consome os dados
+- docs(migracao): linha de base do BELUGA pela exportação da `dados-base`, com o cache de malhas, rodada duas vezes

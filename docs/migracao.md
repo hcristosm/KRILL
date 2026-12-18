@@ -54,9 +54,12 @@ o manifest v1 e o adaptador da guarda (27 UFs).
 
 **Passos:**
 
-1. *Baseline.* Rode `coletar` e `exportar` localmente com `--do-bruto` (sem
-   rede) e guarde `docs/visualizador/v1/` em `/tmp/antes/`. Guarde também
-   `git show origin/gh-pages:v1/manifest.json`.
+1. *Baseline.* O bruto não está na `dados-base` (fica na Release), então a
+   linha de base é a exportação: extraia `origin/dados-base` numa pasta, ponha
+   nela o cache local de malhas do IBGE (`cache/malhas`) para a validação de
+   município rodar sem rede, e rode `exportar --sem-pmtiles` para `/tmp/antes/`.
+   Rode duas vezes: o GeoPackage e os Shapefiles têm carimbos de tempo, e o que
+   varia entre duas execuções do mesmo código não conta como diferença.
 2. *Actions, dependabot, CI e release.* Copie do KRILL; diff esperado só em
    comentário. CI verde.
 3. *`notas_release.py` e `test_versao.py`*: já são idênticos; nada a fazer
