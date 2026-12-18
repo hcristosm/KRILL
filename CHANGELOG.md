@@ -9,6 +9,9 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### CHORE
+- docs: DOI permanente do Zenodo (10.5281/zenodo.25399716) no `CITATION.cff` e nos READMEs
+
 ## [0.1.1] - 2026-12-18
 
 ### CHORE

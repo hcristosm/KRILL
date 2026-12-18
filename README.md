@@ -9,6 +9,7 @@
 [![CI](https://github.com/hcristosm/KRILL/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](#rodar-localmente)
 [![Licença](https://img.shields.io/badge/licença-AGPL--3.0-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25399716.svg)](https://doi.org/10.5281/zenodo.25399716)
 [![Conventional Commits](https://img.shields.io/badge/commits-conventional-fe5196)](CONTRIBUTING.md#padrão-de-commits)
 
 *[Read in English](README.en.md)*
@@ -96,4 +97,7 @@ placeholders (`{{NOME}}`, `{{SIGLA}}`, `{{DESCRICAO}}`) estão em [`modelo/`](mo
 
 ## Citar
 
-Veja [CITATION.cff](CITATION.cff). Licença [AGPL-3.0-or-later](LICENSE).
+Veja [CITATION.cff](CITATION.cff). O DOI permanente, que sempre aponta para a
+versão mais recente, é [10.5281/zenodo.25399716](https://doi.org/10.5281/zenodo.25399716).
+
+Licença [AGPL-3.0-or-later](LICENSE).

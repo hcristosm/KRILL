@@ -8,7 +8,9 @@
    - `src/__init__.py`: docstring (a versão começa em `0.1.0`);
    - `src/config.py`: `NOME` e `URL_PROJETO` (vão no User-Agent);
    - `CITATION.cff`: `title`, `abstract`, `repository-code`, `keywords`;
-     depois do primeiro depósito no Zenodo, o `doi`.
+     apague o `doi`, que é o do KRILL, e ponha o seu depois do primeiro
+     depósito no Zenodo;
+   - os READMEs: o selo e o link do DOI somem com o passo 3.
 3. Copie `modelo/README.md` e `modelo/README.en.md` por cima dos READMEs e
    troque `{{NOME}}`, `{{SIGLA}}`, `{{DESCRICAO}}`, `{{DESCRIPTION}}`, `{{USUARIO}}`.
    Apague `modelo/`.

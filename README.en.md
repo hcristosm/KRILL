@@ -9,6 +9,7 @@
 [![CI](https://github.com/hcristosm/KRILL/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](#run-locally)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25399716.svg)](https://doi.org/10.5281/zenodo.25399716)
 
 *[Leia em português](README.md)*
 
@@ -68,3 +69,5 @@ Click **Use this template** and follow
 live in [`modelo/`](modelo/).
 
 License: [AGPL-3.0-or-later](LICENSE). Citation: [CITATION.cff](CITATION.cff).
+The permanent DOI, which always points to the latest version, is
+[10.5281/zenodo.25399716](https://doi.org/10.5281/zenodo.25399716).
