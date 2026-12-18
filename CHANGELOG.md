@@ -1,0 +1,21 @@
+# Changelog
+
+Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
+
+As entradas são agrupadas por tipo (`FEATURES`, `FIXES`, `REFACTOR`, `CHORE`)
+e cada item usa o prefixo do commit correspondente, no padrão
+[Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/).
+O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+## [Não publicado]
+
+### FEATURES
+- feat(http): cliente HTTP com retry e backoff, timeout, intervalo por host, robots.txt, User-Agent identificável e `validar_corpo` para erro disfarçado de HTTP 200. Vem do `Cliente` do BELUGA
+- feat(http): `LimiteTaxa`, com janelas por minuto e hora, espaçamento e teto de concorrência. Vem do `RateLimiter` do ORCA
+- feat(publicacao): guarda anti-regressão genérica. Lê o manifest ou contagens inteiras, recusa vazio, queda, contagem indeterminada e chave que sumiu; o número de chaves esperado é configuração (`--chaves-esperadas`)
+- feat(publicacao): manifest com `sha256`, `bytes` e `contagem` por chave e `gerado_em`, gravado por último e de forma atômica
+- feat(publicacao): mescla com o publicado, com escopo, padrões de arquivo e piso de cobertura como parâmetros. Vem do ORCA
+
+### CHORE
+- ci: actions `preparar-python` e `baixar-branch`, `ci.yml`, `release.yml` com notas do CHANGELOG, `publicar.yml` modelo e dependabot mensal agrupado
+- docs: READMEs bilíngues, modelos com placeholders, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/funcionamento.md` e `docs/como-usar-o-krill.md`
