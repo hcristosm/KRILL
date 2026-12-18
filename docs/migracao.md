@@ -113,12 +113,11 @@ deployments), e a mescla própria.
    `max_por_minuto`/`max_por_hora` iguais, `intervalo_minimo_segundos` →
    `intervalo_minimo`. Ajuste `openmeteo.py` e `nacional.py`. Os testes de
    `test_rate_limiter.py` passam com a troca de nomes e nada mais.
-6. *Guarda.* `scripts/conferir_publicacao.py` vira o do KRILL. O workflow
-   continua passando `--atual-json`/`--anterior-json`? Não: o KRILL não tem
-   essas opções. Conte a lista no shell e passe `--atual`/`--anterior` inteiros
-   (o caminho "índice ilegível" tem de virar argumento vazio, para a guarda
-   ler `None`), ou mantenha no ORCA uma função `contar_json` de 6 linhas que
-   chama `conferir`. Prefira a segunda: menos shell. Os testes atuais do ORCA
+6. *Guarda.* `scripts/conferir_publicacao.py` vira o do KRILL, que não tem
+   `--atual-json`/`--anterior-json`. Mantenha no ORCA a função `contar_json`
+   (6 linhas, devolve `None` para índice ilegível) e um `main` fino que a usa
+   e chama `conferir` do KRILL. É melhor que contar no shell, onde "ilegível"
+   viraria 0 com facilidade. Os testes atuais do ORCA
    passam sem mudar asserção.
 7. *Validação.* Repita o passo 1 em `/tmp/depois/` e compare. Dispare
    `atualizar-dados.yml` e confira no log: contagem de UFs, mescla, guarda e

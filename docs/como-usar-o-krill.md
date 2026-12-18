@@ -3,7 +3,7 @@
 ## Criar um projeto novo
 
 1. No GitHub, **Use this template** (ou clone e troque o `origin`).
-2. Troque o nome em todo lugar:
+2. Troque o nome em todo lugar (e apague o `if: github.repository != ...` do `publicar.yml`):
    - `pyproject.toml`: `name`, `description`, `[project.scripts]`;
    - `src/__init__.py`: docstring (a versão começa em `0.1.0`);
    - `src/config.py`: `NOME` e `URL_PROJETO` (vão no User-Agent);

@@ -44,6 +44,9 @@ env:
 
 jobs:
   publicar:
+    # O próprio KRILL não publica site: sem isto o cron fecharia vermelho todo
+    # dia no repositório do modelo. Projeto novo: apague esta linha.
+    if: github.repository != 'hcristosm/KRILL'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
