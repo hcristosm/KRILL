@@ -1,0 +1,173 @@
+name: Gerar e publicar
+
+# Modelo. Troque o passo "Gerar" pelo seu pipeline e ajuste ESCOPO,
+# CHAVES_ESPERADAS e PADROES_MESCLA. A ordem é a regra da casa:
+#
+#   baixar o publicado -> gerar -> mesclar -> guarda -> publicar -> conferir no ar
+#
+# Nunca julgue um run pelo status: ORCA e BELUGA já tiveram deploy que apagou o
+# site fechando como `success`. Quem decide se publica é a guarda, pelo output
+# `publicar`, e não o status dos passos anteriores.
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      chaves:
+        description: "Chaves a gerar, separadas por vírgula (vazio = todo o escopo)"
+        required: false
+        default: ""
+      aceitar_queda:
+        # Remoção real na fonte, conferida à mão. Libera SÓ a queda do total;
+        # vazio, chave que some e contagem indeterminada continuam recusados.
+        description: "Aceitar total menor que o publicado (remoção real, conferida)"
+        type: boolean
+        required: false
+        default: false
+
+# Duas execuções ao mesmo tempo publicariam uma por cima da outra.
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  # Chaves que a fonte publica hoje. Pode ser um caminho de JSON gerado no run.
+  ESCOPO: "a,b"
+  # Número exato de chaves que toda publicação tem de ter (vazio = não confere).
+  # No BELUGA, 27 (as UFs).
+  CHAVES_ESPERADAS: ""
+  # Arquivos extras por chave que a mescla preserva, além do `arquivo` do manifest.
+  PADROES_MESCLA: ""
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/preparar-python
+
+      - name: Buscar o publicado
+        id: anterior
+        # Ausente = 1a publicação, nada a destruir. Falha de rede é fatal:
+        # sem o publicado a guarda não tem contra o que comparar.
+        uses: ./.github/actions/baixar-branch
+        with:
+          branch: gh-pages
+          destino: publicado
+          ausente-e-fatal: "false"
+          falha-e-fatal: "true"
+
+      - name: Gerar
+        id: gerar
+        # continue-on-error: geração parcial ainda pode ser publicada (a
+        # mescla completa o resto). O último passo reprova o job se isto falhou.
+        continue-on-error: true
+        env:
+          CHAVES: ${{ inputs.chaves }}
+        run: python -m src.cli gerar --saida publicar --chaves "${CHAVES:-$ESCOPO}"
+
+      - name: Mesclar com o publicado
+        id: mesclar
+        # Preserva as chaves que este run não regenerou. Recusa (sai 1) run
+        # sem chave nenhuma ou abaixo do piso de cobertura; aí o manifest não
+        # é reescrito e a guarda decide sobre o que o run gerou.
+        if: "!cancelled() && steps.anterior.outputs.disponivel == 'true'"
+        env:
+          PEDIDAS: ${{ inputs.chaves }}
+        run: |
+          args=()
+          for p in $PADROES_MESCLA; do args+=(--padrao "$p"); done
+          python3 scripts/mesclar_publicado.py \
+            --publicado publicado --atual publicar \
+            --escopo "$ESCOPO" --pedidas "$PEDIDAS" "${args[@]}"
+
+      - name: Conferir antes de publicar
+        id: conferir
+        # A guarda. Grava publicar=false ANTES de sair com 1, e toda recusa
+        # sai com 1 (tests/test_conferir_publicacao.py). `!cancelled()` para
+        # rodar mesmo depois de falha parcial: quem barra é ela.
+        if: "!cancelled()"
+        env:
+          DISPONIVEL: ${{ steps.anterior.outputs.disponivel }}
+          MESCLA: ${{ steps.mesclar.outcome }}
+          ACEITAR_QUEDA: ${{ inputs.aceitar_queda }}
+        run: |
+          args=(--atual-manifesto publicar/manifest.json --rotulo itens)
+          if [ -n "$CHAVES_ESPERADAS" ]; then args+=(--chaves-esperadas "$CHAVES_ESPERADAS"); fi
+          if [ "$ACEITAR_QUEDA" = "true" ]; then args+=(--aceitar-queda); fi
+          if [ "$DISPONIVEL" = "true" ] && [ "$MESCLA" = "failure" ]; then
+            # Mescla recusou (run degenerado): não publica. A guarda grava o
+            # output e sai 1 com a mensagem certa.
+            python3 scripts/conferir_publicacao.py --atual 0 --anterior 0
+          elif [ "$DISPONIVEL" = "true" ]; then
+            # Manifest ausente no publicado vira arquivo inexistente, que a
+            # guarda lê como indeterminado (None) e recusa.
+            python3 scripts/conferir_publicacao.py "${args[@]}" \
+              --anterior-manifesto publicado/manifest.json
+          else
+            python3 scripts/conferir_publicacao.py "${args[@]}" --anterior 0
+          fi
+
+      - name: Marcar a versão publicada
+        # O teste de fumaça procura este id na URL pública para saber que o
+        # que está no ar é ESTE deploy, e não o de ontem.
+        if: "!cancelled() && steps.conferir.outputs.publicar == 'true'"
+        run: echo "$GITHUB_RUN_ID" > publicar/versao.txt
+
+      - name: Publicar no gh-pages
+        id: publicar
+        # `!cancelled()` e não `always()`: `always()` publicou o que sobrou
+        # depois de uma falha no run #29 do ORCA.
+        #
+        # Com histórico (sem force_orphan): publicação ruim que passe pela
+        # guarda se desfaz com `git revert` no gh-pages. Se o site reescreve
+        # dezenas de MB por dia, o histórico cresce GBs por ano; aí use
+        # `force_orphan: true` e reverta rodando o workflow de novo (ORCA).
+        if: "!cancelled() && steps.conferir.outputs.publicar == 'true'"
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: publicar
+          publish_branch: gh-pages
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "chore(gh-pages): publicar dados atualizados"
+
+      - name: Conferir no ar (teste de fumaça)
+        # A guarda protege ANTES; isto confere DEPOIS que a URL pública serve
+        # o que foi publicado. Espera até ~10 min pelo build do Pages. `?t=`
+        # fura o cache do CDN. Falhar aqui não desfaz nada, mas deixa o run
+        # vermelho: "publicou e o site não mostra" não fecha verde.
+        if: "steps.publicar.outcome == 'success'"
+        shell: bash -eo pipefail {0}
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          total='import json,sys; print(json.load(sys.stdin)["total"])'
+          esperado=$(python3 -c "$total" < publicar/manifest.json)
+          for tentativa in $(seq 1 40); do
+            versao=$(curl -fsS "${url}versao.txt?t=${GITHUB_RUN_ID}-${tentativa}" 2>/dev/null || true)
+            if [ "$versao" = "$GITHUB_RUN_ID" ]; then
+              no_ar=$(curl -fsS "${url}manifest.json?t=${GITHUB_RUN_ID}-${tentativa}" | python3 -c "$total") || no_ar=""
+              if [ "$no_ar" != "$esperado" ]; then
+                echo "::error::No ar: ${no_ar:-manifest ilegível} itens; publicados: ${esperado}."
+                exit 1
+              fi
+              echo "No ar com o deploy deste run: ${no_ar} itens em ${url}"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Após ~10 min ${url} ainda não serve este deploy (versao.txt='${versao:-ausente}'). Confira Actions > pages build and deployment."
+          exit 1
+
+      - name: Reprovar se a geração falhou
+        # Publicação parcial é aceitável; esconder a falha, não.
+        if: "!cancelled() && steps.gerar.outcome == 'failure'"
+        run: |
+          echo "::error::A geração falhou; veja o passo 'Gerar'."
+          exit 1
