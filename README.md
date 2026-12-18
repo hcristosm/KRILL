@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🦐 KRILL
+<img src="docs/logo/krill-header.webp" alt="KRILL: um krill ao lado do nome, sobre fundo azul com curvas de nível" width="100%">
 
 *Kit for Reproducible, Interoperable & Lightweight Layouts*
 

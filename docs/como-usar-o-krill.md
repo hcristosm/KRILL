@@ -13,7 +13,7 @@
    - os READMEs: o selo e o link do DOI somem com o passo 3.
 3. Copie `modelo/README.md` e `modelo/README.en.md` por cima dos READMEs e
    troque `{{NOME}}`, `{{SIGLA}}`, `{{DESCRICAO}}`, `{{DESCRIPTION}}`, `{{USUARIO}}`.
-   Apague `modelo/`.
+   Apague `modelo/` e `docs/logo/`, que é a marca do KRILL.
 4. Reescreva `CLAUDE.md` e `docs/funcionamento.md` com o seu mapa, e zere o
    `CHANGELOG.md` para `[Não publicado]`.
 5. Rode os gates (`ruff`, `mypy`, `bandit`, `pytest`) e faça a primeira

@@ -10,6 +10,7 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 ## [Não publicado]
 
 ### CHORE
+- docs: logo do KRILL em `docs/logo/`, com o header no topo dos READMEs
 - docs: os dois deploys que apagaram o site foram do ORCA; o texto citava também o BELUGA
 - docs: DOI permanente do Zenodo (10.5281/zenodo.25399716) no `CITATION.cff` e nos READMEs
 
