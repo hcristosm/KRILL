@@ -19,3 +19,4 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 ### CHORE
 - ci: actions `preparar-python` e `baixar-branch`, `ci.yml`, `release.yml` com notas do CHANGELOG, `publicar.yml` modelo e dependabot mensal agrupado
 - docs: READMEs bilíngues, modelos com placeholders, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/funcionamento.md` e `docs/como-usar-o-krill.md`
+- docs: `docs/migracao.md`, roteiro para reescrever o BELUGA e o ORCA sobre o KRILL sem mudar nada para quem consome os dados
