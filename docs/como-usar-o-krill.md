@@ -25,7 +25,7 @@
 |---|---|---|
 | Comandos do pipeline | `src/cli.py` | troque `gerar` pelos seus comandos; mantenha `versao` |
 | Caminhos | `src/config.py` | acrescente funções `caminho_*` recebendo o diretório base com padrão |
-| Rede | `src/http.py` | use `Cliente`; passe `validar_corpo` para o erro com HTTP 200 da sua fonte, `limite=LimiteTaxa(...)` para API com cota, `respeitar_robots=False` só para API documentada para consumo automatizado |
+| Rede | `src/http.py` | use `Cliente`; passe `validar_corpo` para o erro com HTTP 200 da sua fonte, `limite=LimiteTaxa(...)` para API com cota, `respeitar_robots=False` só para API documentada para consumo automatizado; capture `HostSemResposta` se host fora do ar não deve ser tratado como as outras falhas |
 | Manifest | `src/manifesto.py` | chame `gravar_manifesto(saida, {chave: (arquivo, contagem)}, extras=...)` **depois** de gravar todos os arquivos; `extras` acrescenta campos de contrato (ex.: `contrato`, `versao_esquema`) |
 | Critérios da guarda | `publicar.yml` | `CHAVES_ESPERADAS` (ex.: 27), `--rotulo`, `--aceitar-queda` por dispatch |
 | Mescla | `publicar.yml` | `ESCOPO` (lista ou JSON da fonte), `PADROES_MESCLA` (arquivos extras por chave), `--avulso`, `KRILL_PISO_COBERTURA` |

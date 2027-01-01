@@ -9,6 +9,7 @@ from src.http import (
     BloqueadoPorRobots,
     Cliente,
     ColetaError,
+    HostSemResposta,
     erro_na_chave_error,
 )
 from src.limite_taxa import LimiteTaxa
@@ -114,8 +115,20 @@ def test_robots_proibe_sem_tocar_na_url():
 def test_robots_inacessivel_bloqueia_por_padrao():
     responses.get(ROBOTS, status=503)
     c, _ = _cliente()
-    with pytest.raises(ColetaError, match="robots.txt"):
+    with pytest.raises(HostSemResposta, match="robots.txt"):
         c.get(URL)
+
+
+@responses.activate
+def test_host_sem_resposta_nao_se_confunde_com_outra_falha():
+    # Quem tolera host fora do ar não pode tolerar junto um 404 da fonte.
+    assert issubclass(HostSemResposta, ColetaError)
+    responses.get(ROBOTS, status=404)
+    responses.get(URL, status=404)
+    c, _ = _cliente()
+    with pytest.raises(ColetaError, match="HTTP 404") as erro:
+        c.get(URL)
+    assert not isinstance(erro.value, HostSemResposta)
 
 
 @responses.activate
