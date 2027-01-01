@@ -9,6 +9,8 @@ O projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [0.2.0] - 2027-01-01
+
 ### FEATURES
 - feat(http): `HostSemResposta`, subclasse de `ColetaError`, quando o robots.txt do host não responde. Quem chama separa host fora do ar de fonte que mudou (404, corpo inválido); quem captura `ColetaError` não muda. Vem do BELUGA
 
